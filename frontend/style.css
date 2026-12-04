@@ -1,0 +1,32 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+header{
+  background:#1f3a5f;
+  color:white;
+  align-items: center;
+  padding: 12px 24px;
+
+}
+
+  nav {
+  display:flex;
+  gap:30px;
+
+}
+
+nav a{
+  color:white;
+  font-size:20px;
+  font-weight: bold;
+  text-decoration: none;
+}
+nav a:active{
+  color:#f4c542;
+}
+
+footer{
+  background: #eee;
+  padding: 20px;
+}

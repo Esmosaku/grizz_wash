@@ -7,6 +7,14 @@ app.use(express.json());
 
 " ---- MACHINE OPERATIONS ---"
 
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'frontend','landingPage.html'))
+});
+app.use(express.static(path.join(__dirname, 'frontend')));
+
+
+
+
 //GET route - to fetch all rows from the table
 app.get('/api/machines', (req, res) => {
     const statement = db.prepare('SELECT * FROM machine');
@@ -57,6 +65,7 @@ app.patch('/api/brokens/:hall/:roomNumber', (req, res) => {
 
     res.json({updated: true, hall, roomNumber});
 });
+app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
 
 
 //GET route - get the number of broken washers in a specific dorm and room
