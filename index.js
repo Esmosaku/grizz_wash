@@ -1,11 +1,11 @@
 const express = require('express');
 const db = require('./database');
+const bcrypt = require('bcrypt');
+const path = require('path');
 
 const app = express();
-
 app.use(express.json());
 
-" ---- MACHINE OPERATIONS ---"
 
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'frontend','landingPage.html'))
@@ -13,7 +13,7 @@ app.get('/', (req, res) => {
 app.use(express.static(path.join(__dirname, 'frontend')));
 
 
-
+" ---- MACHINE OPERATIONS ---"
 
 //GET route - to fetch all rows from the table
 app.get('/api/machines', (req, res) => {
@@ -65,8 +65,6 @@ app.patch('/api/brokens/:hall/:roomNumber', (req, res) => {
 
     res.json({updated: true, hall, roomNumber});
 });
-app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
-
 
 //GET route - get the number of broken washers in a specific dorm and room
 app.get('/api/brokens/:hall/:roomNumber', (req, res) => {
@@ -129,6 +127,44 @@ app.get('/api/usages/:hall/:roomNumber', (req, res) => {
     return res.json(dryers_in_use);
 });
 
+
+" --- USERS OPERATIONS (LOGIN AND SIGN UP) --- "
+
+//POST route - adding a new email and password to the users table (sign up route)
+app.post('/api/signups', async (req, res) => {
+    const{name, email, password} = req.body;
+    
+    //check for if the email is a pugetsound.edu email
+    if (!email.endsWith("@pugetsound.edu")){
+        return res.status(400).json({error: "Please use a valid pugetsound.edu email to sign up"});
+    }
+
+    try{
+        const hash = await bcrypt.hash(password, 10);
+        const statement = db.prepare("INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)");
+        const signup_info = statement.run(name, email, hash);
+
+        res.status(201).json({id: signup_info.lastInsertRowid, name, email})
+    } catch(err){
+        res.status(400).json({error: "Email already registered. Login instead."});
+    }
+});
+
+//POST route - comparing the logged in details to the one in the user table
+app.post('/api/logins', async (req, res) => {
+    const {email, password} = req.body;
+    const user = db.prepare("SELECT * FROM users WHERE email = ?").get(email);
+    if (!user){
+        res.status(401).json({error: "Account not found. Please sign up instead."});
+    }
+
+    const comparePassword = await bcrypt.compare(password, user.password_hash);
+    if (!comparePassword){
+        res.status(401).json({error: "Invalid email or password"});
+    }
+
+    res.status(201).json({loggedIn: true, userId: user.id, name: user.name, email: user.email});
+})
 
 app.listen(3000, () => {
     console.log('Server running on the http://localhost:3000');
