@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const db = require('./database');
 const bcrypt = require('bcrypt');
 const path = require('path');
@@ -65,6 +66,7 @@ app.patch('/api/brokens/:hall/:roomNumber', (req, res) => {
 
     res.json({updated: true, hall, roomNumber});
 });
+
 
 //GET route - get the number of broken washers in a specific dorm and room
 app.get('/api/brokens/:hall/:roomNumber', (req, res) => {
@@ -168,4 +170,6 @@ app.post('/api/logins', async (req, res) => {
 
 app.listen(3000, () => {
     console.log('Server running on the http://localhost:3000');
-})
+});
+
+
