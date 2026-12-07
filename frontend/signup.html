@@ -1,8 +1,24 @@
 <!DOCTYPE html>
-<html>
-<link rel="stylesheet" href="style.css">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign up</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-    <body>
-        <a href="main.html"><button> main page</button></a>
-    </body>
+<body class="login-signup-body">
+    <h2> Sign Up</h2>
+    <form id="signup-form">
+        <p>Name: <input type="text" id="name" placeholder="enter full name" required></p>
+        <p>Email: <input type="email" id="email" placeholder="school-email(.edu)" required></p>
+        <p>Password: <input type="password" id="password" placeholder="enter password" required></p>
+        <p>Confirm Password: <input type="password" id="confirm-password" placeholder="confirm password" required></p>
+        <button type="submit" class="nav-link-button">Sign Up</button>
+    </form>
+
+    <p id="message" style="color: black"></p>
+    <p>Already have an account? Log in instead. <a href="login.html"> Log In</a></p>
+
+    <script src="auth.js"></script>
+</body>
 </html>
