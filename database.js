@@ -35,6 +35,13 @@ db.exec(`
     on UPDATE CASCADE 
     on DELETE CASCADE
     );
+
+    CREATE TABLE IF NOT EXISTS users(
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL
+    );
 `);
 
 const insert = db.prepare(`
