@@ -3,7 +3,7 @@ body {
   font-family: Arial, sans-serif;
 }
 header{
-  background:#1f3a5f;
+  background:#7a1f2b;
   color:white;
   align-items: center;
   padding: 12px 24px;
@@ -25,8 +25,38 @@ nav a{
 nav a:active{
   color:#f4c542;
 }
+main.profile label{
+display:flex;
+flex-direction:column;
+text-align:left;
+gap:6px;
+font-weight: bold;
+}
+main.profile input[readonly]{
+  background:#eee;
+  color:#666
+}
+main.profile input{
+  padding:10px;
+  font-size: 16px;
+  border:1px solid #ccc;
+  border-radius: 6px;
+}
+
 
 footer{
-  background: #eee;
-  padding: 20px;
+background: #eee;  
+text-align: center;
+padding: 20px;
+}
+.contact-info{
+  display: flex;
+  justify-content: center;
+  gap:20px;
+  flex-wrap: wrap;
+}
+.contact-person strong{
+  display:block;
+  color:#c9a227;
+  margin-bottom: 4px;
 }

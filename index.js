@@ -1,7 +1,9 @@
 const express = require('express');
+const path = require('path');
 const db = require('./database');
 
 const app = express();
+const PORT =3000;
 
 app.use(express.json());
 
@@ -11,8 +13,6 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'frontend','landingPage.html'))
 });
 app.use(express.static(path.join(__dirname, 'frontend')));
-
-
 
 
 //GET route - to fetch all rows from the table
@@ -65,7 +65,6 @@ app.patch('/api/brokens/:hall/:roomNumber', (req, res) => {
 
     res.json({updated: true, hall, roomNumber});
 });
-app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
 
 
 //GET route - get the number of broken washers in a specific dorm and room
@@ -132,4 +131,6 @@ app.get('/api/usages/:hall/:roomNumber', (req, res) => {
 
 app.listen(3000, () => {
     console.log('Server running on the http://localhost:3000');
-})
+});
+
+
