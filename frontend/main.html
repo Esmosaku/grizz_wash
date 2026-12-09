@@ -25,6 +25,36 @@
    
     <section id="sumbit-ticket">
         <h2>Submit Ticket</h2>
+
+        <form id = "ticket-form" class="ticket-form">
+
+            <label>Type of Ticket 
+                <select id ="ticket-type">
+                    <option value="In_use"></option>
+                    <option value="Not_use"></option>
+                    <option value="Broken"></option>
+                    <option value="Fixed"></option>
+                </select>
+            </label>
+
+            <label>Dorm Hall
+                <select id ="ticket-hall"></select>
+            </label>
+
+
+            <label>Room Number
+                <select id ="ticket-room"></select>
+            </label>
+
+             <label>Machine 
+                <select id ="ticket-machine">
+                    <option value="washer"></option>
+                    <option value="dryer"></option>
+                </select>
+            </label>
+
+            <button type ="submit">Submit</button>
+        </form>
     </section>
 
 
