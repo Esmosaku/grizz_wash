@@ -30,15 +30,6 @@ app.get('/api/machines/:hall/:roomNumber', (req, res) => {
     return res.json(washers);
 });
 
-/** 
- * //GET route - fetch the number of dryers in a specific dorm and room.
-app.get('/api/machines/:hall/:roomNumber', (req, res) => {
-    const {hall, roomNumber} = req.params;
-    const statement = db.prepare('SELECT dryer FROM machine WHERE hall = ? AND roomNumber = ?');
-    const dryers = statement.all(hall, roomNumber);
-    return res.json(dryers);
-});
-*/
 
 
 //GET route - get all dorm halls that exist in the database
@@ -93,16 +84,6 @@ app.get('/api/brokens/:hall/:roomNumber', (req, res) => {
     return res.json(washers_broken);
 });
 
-/**
- //GET route - get the number of broken dryers in a specific dorm and room
-app.get('/api/brokens/:hall/:roomNumber', (req, res) => {
-    const {hall, roomNumber} = req.params;
-    const statement = db.prepare('SELECT brokenDryer FROM broken WHERE hall = ? AND roomNumber = ?');
-    const dryers_broken = statement.get(hall, roomNumber);
-    return res.json(dryers_broken);
-});
- */
-
 
 
 "--- USAGE OPERATIONS ----"
@@ -141,15 +122,6 @@ app.get('/api/usages/:hall/:roomNumber', (req, res) => {
     return res.json(washers_in_use);
 });
 
-/**
-//GET route - get the number of dryers that are in use 
-app.get('/api/usages/:hall/:roomNumber', (req, res) => {
-    const {hall, roomNumber} = req.params;
-    const statement = db.prepare('SELECT dryerUsed FROM usage WHERE hall = ? AND roomNumber = ?');
-    const dryers_in_use = statement.get(hall, roomNumber);
-    return res.json(dryers_in_use);
-});
- */
 
 
 
