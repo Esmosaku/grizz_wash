@@ -19,17 +19,20 @@ body {
   text-align: center;
 }
 
-h1 {
-  color: black;
-  font-size: 40px;
-  margin-bottom: 0;
-  font-family: Palatino, URW Palladio L, serif;
+header {
+  background: #7a1f2b;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 24px;
+}
+header h1 {
+  color: white;
+  font-size: 34px;
+  margin: 0;
 }
 
-h2 {
-  font-size: 35px;
-  font-family: Palatino, URW Palladio L, serif;
-}
+
 
 .nav-link-button {
   display: inline-block;
@@ -38,7 +41,6 @@ h2 {
   padding: 2px 8px;
   border-radius: 12px;
   background-color: #995631;
-  color: black;
   text-decoration: none;
   text-align: center;
   cursor: pointer;
@@ -46,17 +48,7 @@ h2 {
   font-weight: bold;
 }
 
-.nav-link-button:hover{
-  background-color: #6F3417;
-}
 
-header{
-  background:#7a1f2b;
-  color:white;
-  align-items: center;
-  padding: 12px 24px;
-
-}
 
 nav {
   display:flex;
@@ -80,17 +72,45 @@ text-align:left;
 gap:6px;
 font-weight: bold;
 }
-main.profile input[readonly]{
-  background:#eee;
-  color:#666
-}
+
 main.profile input{
   padding:10px;
   font-size: 16px;
   border:1px solid #ccc;
   border-radius: 6px;
+  background:#eee;
+  color:#666
+}
+.ticket-form.card {
+    background: #eee;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  
+.ticket-form .field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
+.ticket-form label {
+    font-size: 18px;
+    font-weight: bold;
+    color: #7a1f2b;
+}
+
+.ticket-form select {
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #eee;
+}
 
 footer{
 background: #eee;  
@@ -103,8 +123,4 @@ padding: 20px;
   gap:20px;
   flex-wrap: wrap;
 }
-.contact-person strong{
-  display:block;
-  color:#c9a227;
-  margin-bottom: 4px;
-}
+
