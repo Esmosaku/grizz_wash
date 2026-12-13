@@ -6,7 +6,7 @@
 <body>
 
     <header>
-    <h1>GrizzWash</h1>
+    <h1>Grizz Wash</h1>
     <nav>
         <a href="#home">Home</a>
         <a href="#submit-ticket">Submit Ticket</a>
@@ -15,12 +15,36 @@
     </nav>
     </header>
 
-<main>
-    
-    <section id="home">
-        <h1>Welcome to Grizz Wash</h1>
-    </section>
+    <main>
+        
+        <section id="home">
+            <h1 id="home-style">Welcome to Grizz Wash</h1>
 
+            <h2>Find Closest Laundry Machines</h2>
+            <div class="laundry-select">
+
+
+            <label for="select-hall">Select a dorm hall from the options below: </label>
+            <select id="select-hall">
+                <option value="">Select Dorm</option>
+            </select>
+
+
+
+            <label for="select-room"> Select the room number of the hall from the options: </label>
+            <select id="select-room">
+                <option value="">Select Room</option>
+            </select>
+
+            <button id="availability-button">Check Availability</button>
+
+            <div id="results"> </div>
+
+            </div>
+
+            
+            
+        </section>
    
    
     <section id="sumbit-ticket">
@@ -29,47 +53,59 @@
         <form id = "ticket-form" class="ticket-form">
             <div class="card">
 
+            <div class="field">
 
-             <div class="field">
-                <label for="ticket-type">Type of Ticket</label>
-                <select id="ticket-type" required>
-                    <option value="" disabled selected>Choose</option>
-                    <option value="in_use">In use</option>
-                    <option value="done_use">Not in use</option>
-                    <option value="broken">Broken</option>
-                    <option value="fixed">Fixed</option>
-                </select>
+                <label for="ticket-type">Type of Ticket </label>
+                    <select id ="ticket-type">
+                        <option value="select-ticket">Select Ticket Type</option>
+                        <option value="in_use">In Use</option>
+                        <option value="done_use">Not in use</option>
+                        <option value="broken">Broken</option>
+                        <option value="fixed">Fixed</option>
+                    </select>
             </div>
+            
+            <div class="field">
 
-
-
-           <div class="field">
-                <label for="ticket-hall">Dorm Hall</label>
-                <select id="ticket-hall" required>
-                    <option value=""></option>
-                </select>
+                <label for="ticket-hall"> Dorm Hall </label>
+                    <select id ="ticket-hall">
+                        <option>Select Dorm Hall</option>
+                        <option>Oppenheimer</option>
+                        <option>Anderson & Langdon</option>
+                        <option>Harrington</option>
+                        <option>Schiff</option>
+                        <option>Smith</option>
+                        <option>Trimble</option>
+                        <option>Todd & Phibs</option>
+                        <option>Regester</option>
+                        <option>Seward</option>
+                    </select>
             </div>
 
             <div class="field">
-                <label for="ticket-room">Room Number</label>
-                <select id="ticket-room" required>
-                    <option value=""></option>
-                </select>
-            </div>
 
+                <label for="ticket-room">Room Number </label>
+                    <select id ="ticket-room">
+                        <option value="">Select Room Number</option>
+                    </select>
+
+            </div>
+            
 
             <div class="field">
-                <label for="ticket-machine">Machine</label>
-                <select id="ticket-machine" required>
-                    <option value="" disabled selected>Choose</option>
-                    <option value="washer">Washer</option>
-                    <option value="dryer">Dryer</option>
-                </select>
-            </div>
+                <label for="ticket-machine">Machine </label>
+                    <select id ="ticket-machine">
+                        <option>Select Machine Type</option>
+                        <option value="washer">Washer</option>
+                        <option value="dryer">Dryer</option>
+                    </select>
 
-            <button type ="submit">Submit</button>
-       
+            </div>
+            
+
+            <button id ="submit-ticket">Submit</button>
         </form>
+        <div id="ticket-results"> </div>
     </section>
 
 </main>
@@ -90,6 +126,7 @@
     </div>  
 </footer>
 
+<script src="main.js"></script>
 
 </body>
 </html>

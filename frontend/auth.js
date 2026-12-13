@@ -12,7 +12,7 @@ async function submitAuth(endpoint, payload, redirectURL) {
     const data = await res.json();
 
     if(!res.ok){
-        messageErr.style.color = "black";
+        messageErr.style.color = "red";
         messageErr.textContent = data.error || "Something went wrong";
         return;
     }
@@ -44,7 +44,7 @@ if(signupForm){
         const confirm = document.getElementById("confirm-password").value;
 
         if(password != confirm){
-            messageErr.style.color = "black";
+            messageErr.style.color = "red";
             messageErr.textContent = "Passwords do not match";
             return;
         }
