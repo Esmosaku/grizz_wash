@@ -27,53 +27,69 @@
         <h2>Submit Ticket</h2>
 
         <form id = "ticket-form" class="ticket-form">
+            <div class="card">
 
-            <label>Type of Ticket 
-                <select id ="ticket-type">
-                    <option value="In_use"></option>
-                    <option value="Not_use"></option>
-                    <option value="Broken"></option>
-                    <option value="Fixed"></option>
+
+             <div class="field">
+                <label for="ticket-type">Type of Ticket</label>
+                <select id="ticket-type" required>
+                    <option value="" disabled selected>Choose</option>
+                    <option value="in_use">In use</option>
+                    <option value="done_use">Not in use</option>
+                    <option value="broken">Broken</option>
+                    <option value="fixed">Fixed</option>
                 </select>
-            </label>
-
-            <label>Dorm Hall
-                <select id ="ticket-hall"></select>
-            </label>
+            </div>
 
 
-            <label>Room Number
-                <select id ="ticket-room"></select>
-            </label>
 
-             <label>Machine 
-                <select id ="ticket-machine">
-                    <option value="washer"></option>
-                    <option value="dryer"></option>
+           <div class="field">
+                <label for="ticket-hall">Dorm Hall</label>
+                <select id="ticket-hall" required>
+                    <option value=""></option>
                 </select>
-            </label>
+            </div>
+
+            <div class="field">
+                <label for="ticket-room">Room Number</label>
+                <select id="ticket-room" required>
+                    <option value=""></option>
+                </select>
+            </div>
+
+
+            <div class="field">
+                <label for="ticket-machine">Machine</label>
+                <select id="ticket-machine" required>
+                    <option value="" disabled selected>Choose</option>
+                    <option value="washer">Washer</option>
+                    <option value="dryer">Dryer</option>
+                </select>
+            </div>
 
             <button type ="submit">Submit</button>
+       
         </form>
     </section>
 
-
 </main>
-</body>
+
 
 
 <footer id="contact">
     <p class = "contact-questions">Questions or have a machine issue?  </p>  
     <div class="contact-info">
         <div class="contact-Person">
-    <Stong>April Murillo</Stong>
-    <a href= "mailto:amurillo@pugetsound.edu"> amurillo@pugetsound.edu </a>
-    </div>
-    <div class="contact-Person">
-    <Stong>Esther Mosaku</Stong>
-    <a href= "mailto:emosaku@pugetsound.edu"> emosaku@pugetsound.edu </a>  
-    </div>
+            <Stong>April Murillo</Stong>
+            <a href= "mailto:amurillo@pugetsound.edu"> amurillo@pugetsound.edu </a>
+        </div>
+        <div class="contact-Person">
+            <Stong>Esther Mosaku</Stong>
+            <a href= "mailto:emosaku@pugetsound.edu"> emosaku@pugetsound.edu </a>  
+        </div>
     </div>  
 </footer>
 
+
+</body>
 </html>
