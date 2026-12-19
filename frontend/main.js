@@ -10,7 +10,9 @@ const ticketMachine = document.getElementById('ticket-machine');
 const submitTicket = document.getElementById('submit-ticket');
 const ticketResult = document.getElementById('ticket-results');
 
-//loading the hall drop down
+/**
+ * Loads the hall drop down by fetching the list of halls.
+ */
 async function loadHalls(){
     const res = await fetch ('/api/halls');
     const halls = await res.json();
@@ -23,7 +25,9 @@ async function loadHalls(){
     });
 }
 
-//load the room numbers for that specific dorm
+/**
+ * load the room numbers drop down for that specific dorm
+ */
 hallSelect.addEventListener('change', async() => {
     const selectedHall = hallSelect.value;
 
@@ -49,6 +53,9 @@ hallSelect.addEventListener('change', async() => {
     roomSelect.disabled = false;
 });
 
+/**
+ * lists the data of the machines in the hall and roomNumber selected.
+ */
 submitBtn.addEventListener('click', async (e) => {
     e.preventDefault();
 
@@ -94,6 +101,9 @@ submitBtn.addEventListener('click', async (e) => {
     });
 });
 
+/**
+ * Loads the room number drop down for the submit ticket form
+ */
 ticketHall.addEventListener('change', async() => {
     const selectedHall = ticketHall.value;
 
@@ -116,9 +126,11 @@ ticketHall.addEventListener('change', async() => {
     });
 
     ticketRoom.disabled = false;
-
 });
 
+/**
+ * Makes the ticket edits based on the details of the ticket.
+ */
 submitTicket.addEventListener('click', async (e) => {
     e.preventDefault();
 

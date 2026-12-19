@@ -21,7 +21,10 @@ db.exec(`
     roomNumber TEXT,
     brokenWasher INTEGER,
     brokenDryer INTEGER,
-    PRIMARY KEY (hall, roomNumber)
+    PRIMARY KEY (hall, roomNumber),
+    FOREIGN KEY (hall, roomNumber) REFERENCES machine(hall, roomNumber)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
     );
 
     CREATE TABLE IF NOT EXISTS usage(
@@ -29,7 +32,10 @@ db.exec(`
     roomNumber TEXT,
     washerUsed INTEGER,
     dryerUsed INTEGER,
-    PRIMARY KEY (hall, roomNumber)
+    PRIMARY KEY (hall, roomNumber),
+    FOREIGN KEY (hall, roomNumber) REFERENCES machine(hall, roomNumber)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
     );
 
     CREATE TABLE IF NOT EXISTS users(
