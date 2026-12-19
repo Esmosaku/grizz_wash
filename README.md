@@ -1,14 +1,18 @@
 # Grizz Wash
-A web app to make campus laundry less inconvenient that integrates SQLite
+A web app to make campus laundry less inconvenient that integrates SQLite.
 
-Students pick a resident hall, a laundry room number and are able to see how many machines are avalible.  They can also submit a ticket to update when they are using or done with a machine and update a machine if it is  broken or repaired.
+Students pick a residence hall and a laundry room number and are able to see how many machines are available. They can also submit a ticket to update when they are using or done with a machine and update a machine if it is  broken or repaired.
 
-backend: node.js and express
-frontend: HTML, CSS, JavaScript
-authorization: bcrypt for password hashing
-database: SQLite acessed with better-sqlite3
+Backend: JavaScript (Express), SQLite3 (better-sqlite3)
+Frontend: HTML, CSS, JavaScript
+Authorization: bcrypt for password hashing
+Database: SQLite3 accessed with better-sqlite3
 
-four tables: users, machine, usage, broken
+Four tables: users, machine, usage, broken
 
+Testing: To test the project, make use of "node index.js" in the terminal to run on localhost.
+
+AI Usage: Only used Google AI summaries that came with googling some syntax issues and researching edge cases and debugging (Stack Overflow + YouTube + geekfogeeks + w3schools were really helpful in the building process). 
 
 Team: April Murillo, Esther Mosaku
+
