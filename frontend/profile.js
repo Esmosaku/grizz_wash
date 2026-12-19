@@ -8,6 +8,9 @@ if(!savedEmail){
 document.getElementById("username").value = savedName || 'Unknown Username';
 document.getElementById("student-email").value = savedEmail;
 
+/**
+ * Gets the information stored in the local storage to fill up the username and email in the profile.
+ */
 document.getElementById("logout-btn").addEventListener("click", () => {
     localStorage.removeItem("User Name");
     localStorage.removeItem("User Email");
